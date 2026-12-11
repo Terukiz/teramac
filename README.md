@@ -1,8 +1,10 @@
-# TeraMac
+# TeraMac — Tera Term for Mac
 
-A Tera Term–style terminal for macOS: **serial ports, SSH, Telnet and TTL macros** in a native Mac window.
+**English** | [日本語](README.ja.md)
 
-TeraMac is a new program written for the Mac. It is not Tera Term's code: Tera Term only runs on Windows. It works the way Tera Term users expect: a New connection dialog with TCP/IP and Serial, right-click to paste, copy when you select text, logging, Send break, and `.ttl` macros.
+**TeraMac is Tera Term for macOS.** It works like Tera Term on Windows: serial (COM) ports, SSH, Telnet and TTL macros, in a native Mac window.
+
+Tera Term itself only runs on Windows, so TeraMac is a new program written for the Mac in the same style: a New connection dialog with TCP/IP and Serial, right-click to paste, copy when you select text, logging, Send break, and `.ttl` macros. It is not made by, or affiliated with, the Tera Term Project.
 
 ## Install
 
