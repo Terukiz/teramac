@@ -1,0 +1,17 @@
+; Save a Cisco-style router configuration to a dated file.
+; Usage: run it while logged in at the router's "#" prompt.
+getdate d '%Y-%m-%d'
+fname = 'router-config-'
+strconcat fname d
+strconcat fname '.txt'
+
+timeout = 30
+sendln 'terminal length 0'
+wait '#'
+flushrecv
+logopen fname 0 0 1 0
+sendln 'show running-config'
+wait 'end'
+wait '#'
+logclose
+dispstr #13#10'[Saved ' fname ' in your home folder]'#13#10

@@ -1,0 +1,22 @@
+; Open the first USB serial adapter at 115200 baud, wake the console
+; and wait for a login prompt or a U-Boot prompt.
+connect '/C=1 /BAUD=115200'
+if result <> 2 then
+  messagebox 'No serial port found. Plug in the adapter and try again.' 'Serial'
+  end
+endif
+
+timeout = 3
+for i 1 5
+  sendln ''
+  wait 'login:' '=>' '#' '$'
+  if result > 0 break
+next
+
+if result = 0 then
+  messagebox 'The device did not answer.' 'Serial'
+elseif result = 2 then
+  dispstr #13#10'[U-Boot prompt found]'#13#10
+else
+  dispstr #13#10'[Console is ready]'#13#10
+endif

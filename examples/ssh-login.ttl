@@ -1,0 +1,34 @@
+; Log in over SSH, run a few commands and save everything to a log file.
+; Edit the values below, then run it from Control > Macro.
+host = '192.168.1.10'
+user = 'admin'
+
+passwordbox 'Password for ' 'SSH login'
+pass = inputstr
+
+msg = host
+strconcat msg ':22 /ssh /auth=password /user='
+strconcat msg user
+strconcat msg ' /passwd='
+strconcat msg pass
+connect msg
+if result <> 2 then
+  messagebox 'Could not connect.' 'SSH login'
+  end
+endif
+
+getdate stamp '%Y%m%d-%H%M%S'
+logname = 'ssh-'
+strconcat logname stamp
+strconcat logname '.log'
+logopen logname 0 0 1 1      ; plain text, with timestamps
+
+timeout = 10
+wait '$ ' '# ' '> '
+sendln 'uname -a'
+wait '$ ' '# ' '> '
+sendln 'uptime'
+wait '$ ' '# ' '> '
+
+logclose
+messagebox 'Done. The log is in your home folder.' 'SSH login'

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeraMac</title>
+<link rel="icon" href="/static/favicon.png">
+<link rel="stylesheet" href="/static/vendor/xterm.css">
+<link rel="stylesheet" href="/static/style.css">
+<script>window.TERAMAC_TOKEN = "__TOKEN__";</script>
+</head>
+<body class="theme-dark">
+<nav id="menubar" role="menubar">
+  <div class="menu" data-menu="file"><button class="menu-title">File</button>
+    <div class="menu-items">
+      <button data-cmd="connect">New connection…<kbd>⌘O</kbd></button>
+      <button data-cmd="new_window">New window<kbd>⌘N</kbd></button>
+      <button data-cmd="duplicate">Duplicate session<kbd>⇧⌘D</kbd></button>
+      <hr>
+      <button data-cmd="log">Log…<kbd>⌘L</kbd></button>
+      <button data-cmd="log_pause" data-needs="log">Pause / resume log</button>
+      <button data-cmd="log_stop" data-needs="log">Stop logging</button>
+      <hr>
+      <button data-cmd="send_file" data-needs="conn">Send file…</button>
+      <hr>
+      <button data-cmd="reconnect">Reconnect<kbd>⌘R</kbd></button>
+      <button data-cmd="disconnect" data-needs="conn">Disconnect<kbd>⇧⌘W</kbd></button>
+      <button data-cmd="close_window">Close window<kbd>⌘W</kbd></button>
+    </div>
+  </div>
+  <div class="menu" data-menu="edit"><button class="menu-title">Edit</button>
+    <div class="menu-items">
+      <button data-cmd="copy">Copy<kbd>⌘C</kbd></button>
+      <button data-cmd="paste">Paste<kbd>⌘V</kbd></button>
+      <button data-cmd="select_all">Select all<kbd>⌘A</kbd></button>
+      <hr>
+      <button data-cmd="find">Find…<kbd>⌘F</kbd></button>
+      <hr>
+      <button data-cmd="clear_screen">Clear screen</button>
+      <button data-cmd="clear_buffer">Clear screen and scrollback<kbd>⌘K</kbd></button>
+    </div>
+  </div>
+  <div class="menu" data-menu="setup"><button class="menu-title">Setup</button>
+    <div class="menu-items">
+      <button data-cmd="setup_terminal">Terminal…<kbd>⌘,</kbd></button>
+      <button data-cmd="setup_window">Window and font…</button>
+      <button data-cmd="setup_serial">Serial port…</button>
+      <hr>
+      <button data-cmd="font_bigger">Bigger text<kbd>⌘+</kbd></button>
+      <button data-cmd="font_smaller">Smaller text<kbd>⌘−</kbd></button>
+      <button data-cmd="font_reset">Default text size<kbd>⌘0</kbd></button>
+    </div>
+  </div>
+  <div class="menu" data-menu="control"><button class="menu-title">Control</button>
+    <div class="menu-items">
+      <button data-cmd="reset">Reset terminal</button>
+      <button data-cmd="break" data-needs="conn">Send break<kbd>⌘B</kbd></button>
+      <hr>
+      <button data-cmd="macro">Macro…<kbd>⇧⌘M</kbd></button>
+      <button data-cmd="macro_stop" data-needs="macro">Stop macro<kbd>⌘.</kbd></button>
+      <div id="recent-macros"></div>
+    </div>
+  </div>
+  <div class="menu" data-menu="help"><button class="menu-title">Help</button>
+    <div class="menu-items">
+      <button data-cmd="shortcuts">Keyboard shortcuts</button>
+      <button data-cmd="macro_help">Macro commands</button>
+      <button data-cmd="about">About TeraMac</button>
+    </div>
+  </div>
+  <div id="find-bar" hidden>
+    <input id="find-input" type="text" placeholder="Find" spellcheck="false" autocomplete="off">
+    <button id="find-prev" title="Previous (⇧↩)">↑</button>
+    <button id="find-next" title="Next (↩)">↓</button>
+    <button id="find-close" title="Close (esc)">✕</button>
+  </div>
+</nav>
+
+<main id="term-wrap"><div id="terminal"></div></main>
+
+<footer id="statusbar">
+  <span id="st-conn" class="st-item"><i class="dot"></i><span>Not connected</span></span>
+  <span id="st-log" class="st-item st-click" hidden title="Click to stop logging"></span>
+  <span id="st-macro" class="st-item st-click" hidden title="Click to stop the macro"></span>
+  <span class="spacer"></span>
+  <span id="st-enc" class="st-item"></span>
+  <span id="st-size" class="st-item"></span>
+</footer>
+
+<div id="statusbox" hidden><b></b><span></span></div>
+<div id="modal-root"></div>
+<input id="file-input" type="file" hidden>
+
+<script src="/static/vendor/xterm.js"></script>
+<script src="/static/vendor/addon-fit.js"></script>
+<script src="/static/vendor/addon-search.js"></script>
+<script src="/static/vendor/addon-web-links.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

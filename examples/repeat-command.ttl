@@ -1,0 +1,15 @@
+; Ask for a command and how often to run it, then send it on a timer.
+inputbox 'Command to send:' 'Repeat'
+cmd = inputstr
+inputbox 'Seconds between sends:' 'Repeat' '5'
+str2int secs inputstr
+inputbox 'How many times?' 'Repeat' '10'
+str2int count inputstr
+
+for i 1 count
+  sendln cmd
+  sprintf2 s 'Sent %d of %d' i count
+  statusbox s 'Repeat'
+  pause secs
+next
+closesbox
