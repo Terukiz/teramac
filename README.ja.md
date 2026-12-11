@@ -6,6 +6,8 @@
 
 Tera Term 本体は Windows 専用のため、TeraMac は Mac 用に新しく作ったプログラムです。「新しい接続」ダイアログ（TCP/IP とシリアル）、右クリックで貼り付け、選択でコピー、ログ記録、ブレーク信号の送信、`.ttl` マクロなど、Tera Term と同じ操作ができます。Tera Term プロジェクトとは関係ありません。
 
+作者：**[Terukiz](https://github.com/Terukiz)**
+
 ## インストール
 
 1. ダウンロードした zip を展開します。
@@ -76,4 +78,4 @@ python -m pytest tests       # マクロエンジン、SSH、Telnet、シリア�
 
 ## ライセンス
 
-TeraMac は [MIT ライセンス](LICENSE)で公開しています。端末表示には [xterm.js](https://xtermjs.org)（MIT ライセンス、`teramac/static/vendor/xterm-LICENSE` を参照）を使っています。TeraMac は Tera Term プロジェクトとは関係ありません。
+TeraMac は © 2026 [Terukiz](https://github.com/Terukiz) が [MIT ライセンス](LICENSE)で公開しています。端末表示には [xterm.js](https://xtermjs.org)（MIT ライセンス、`teramac/static/vendor/xterm-LICENSE` を参照）を使っています。TeraMac は Tera Term プロジェクトとは関係ありません。

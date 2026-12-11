@@ -6,6 +6,8 @@
 
 Tera Term itself only runs on Windows, so TeraMac is a new program written for the Mac in the same style: a New connection dialog with TCP/IP and Serial, right-click to paste, copy when you select text, logging, Send break, and `.ttl` macros. It is not made by, or affiliated with, the Tera Term Project.
 
+Created by **[Terukiz](https://github.com/Terukiz)**.
+
 ## Install
 
 1. Unzip the download.
@@ -78,4 +80,4 @@ python -m pytest tests       # macro engine, SSH, Telnet and serial tests
 
 ## Licence
 
-TeraMac is released under the [MIT licence](LICENSE). Terminal emulation is by [xterm.js](https://xtermjs.org) (MIT licence, see `teramac/static/vendor/xterm-LICENSE`). TeraMac is not affiliated with the Tera Term Project.
+TeraMac is © 2026 [Terukiz](https://github.com/Terukiz), released under the [MIT licence](LICENSE). Terminal emulation is by [xterm.js](https://xtermjs.org) (MIT licence, see `teramac/static/vendor/xterm-LICENSE`). TeraMac is not affiliated with the Tera Term Project.
